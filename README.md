@@ -5,7 +5,7 @@
 - Ajout des endpoints pour lister les especes d'une foret, calculer l'absorption de CO2, et estimer la surface necessaire.
 - Implementation de la logique d'absorption basee sur 25 kg CO2/an/arbre (fourchette 10-40) avec un bonus de diversite, d'apres EcoTree.
 - Mise a jour de la specification OpenAPI avec les codes HTTP usuels.
-- Ajout de tests unitaires pour les services domaine, controllers et adapters afin d'augmenter le coverage.
+- Ajout de tests unitaires pour les services domaine, controllers et adapters, ainsi que des tests d'integration (dossier `tests`) afin d'augmenter le coverage.
 
 ## Comment je l'ai fait
 - Respect de l'architecture hexagonale en ajoutant des ports inbound/outbound, des services domaine et des adapters.
