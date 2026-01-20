@@ -33,11 +33,19 @@ export class ForestController {
   }
 
   createForest(req: Request, res: Response) {
+    if (!req.body || Object.keys(req.body).length === 0) {
+      res.status(400).send({ message: "Request body is required" });
+      return;
+    }
     const forest = this.forestService.save(req.body);
     res.status(201).send(forest);
   }
 
   updateForest(req: Request, res: Response) {
+    if (!req.body || Object.keys(req.body).length === 0) {
+      res.status(400).send({ message: "Request body is required" });
+      return;
+    }
     const uuid: string = req.params.uuid;
     const forest = this.forestService.update(uuid, req.body);
     res.status(200).send(forest);

@@ -24,11 +24,19 @@ export class TreeController {
   }
 
   createTree(req: Request, res: Response) {
+    if (!req.body || Object.keys(req.body).length === 0) {
+      res.status(400).send({ message: "Request body is required" });
+      return;
+    }
     const tree = this.treeService.save(req.body);
     res.status(201).send(tree);
   }
 
   updateTree(req: Request, res: Response) {
+    if (!req.body || Object.keys(req.body).length === 0) {
+      res.status(400).send({ message: "Request body is required" });
+      return;
+    }
     const uuid: string = req.params.uuid;
     const tree = this.treeService.update(uuid, req.body);
     res.status(200).send(tree);

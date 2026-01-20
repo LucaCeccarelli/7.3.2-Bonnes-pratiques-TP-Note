@@ -22,6 +22,8 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Tree"
+        '500':
+          $ref: "#/components/responses/InternalError"
     post:
       summary: Create a tree
       operationId: createTree
@@ -40,6 +42,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Tree"
+        '400':
+          $ref: "#/components/responses/BadRequest"
+        '500':
+          $ref: "#/components/responses/InternalError"
 
   /tree/{id}:
     get:
@@ -61,6 +67,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Tree"
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: "#/components/responses/InternalError"
     put:
       summary: Update a tree
       operationId: updateTree
@@ -86,6 +96,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Tree"
+        '400':
+          $ref: "#/components/responses/BadRequest"
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: "#/components/responses/InternalError"
     delete:
       summary: Delete a tree
       operationId: deleteTree
@@ -101,6 +117,10 @@ paths:
       responses:
         '204':
           description: Tree deleted
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: "#/components/responses/InternalError"
 
   /forest:
     get:
@@ -117,6 +137,8 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Forest"
+        '500':
+          $ref: "#/components/responses/InternalError"
     post:
       summary: Create a forest
       operationId: createForest
@@ -135,6 +157,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Forest"
+        '400':
+          $ref: "#/components/responses/BadRequest"
+        '500':
+          $ref: "#/components/responses/InternalError"
 
   /forest/{id}:
     get:
@@ -156,6 +182,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Forest"
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: "#/components/responses/InternalError"
     put:
       summary: Update a forest
       operationId: updateForest
@@ -181,6 +211,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Forest"
+        '400':
+          $ref: "#/components/responses/BadRequest"
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: "#/components/responses/InternalError"
     delete:
       summary: Delete a forest
       operationId: deleteForest
@@ -196,6 +232,10 @@ paths:
       responses:
         '204':
           description: Forest deleted
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: "#/components/responses/InternalError"
 
   /forest/{id}/species:
     get:
@@ -219,6 +259,10 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Species"
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: "#/components/responses/InternalError"
 
   /forest/{id}/absorption:
     get:
@@ -244,6 +288,10 @@ paths:
                   absorptionKgPerYear:
                     type: number
                     format: double
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: "#/components/responses/InternalError"
 
   /forest/{id}/required-surface:
     get:
@@ -276,9 +324,43 @@ paths:
                   requiredSurface:
                     type: number
                     format: double
+        '400':
+          $ref: "#/components/responses/BadRequest"
+        '404':
+          $ref: "#/components/responses/NotFound"
+        '500':
+          $ref: "#/components/responses/InternalError"
 
 components:
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    InternalError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
   schemas:
+    Error:
+      required:
+        - name
+        - message
+      properties:
+        name:
+          type: string
+        message:
+          type: string
     Species:
       enum:
         - OAK
