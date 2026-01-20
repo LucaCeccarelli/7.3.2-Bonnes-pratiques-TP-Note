@@ -60,6 +60,7 @@ paths:
           description: The tree id
           schema:
             type: string
+            format: uuid
       responses:
         '200':
           description: A tree was found
@@ -67,6 +68,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Tree"
+        '400':
+          $ref: "#/components/responses/BadRequest"
         '404':
           $ref: "#/components/responses/NotFound"
         '500':
@@ -83,6 +86,7 @@ paths:
           description: The tree id
           schema:
             type: string
+            format: uuid
       requestBody:
         required: true
         content:
@@ -114,9 +118,12 @@ paths:
           description: The tree id
           schema:
             type: string
+            format: uuid
       responses:
         '204':
           description: Tree deleted
+        '400':
+          $ref: "#/components/responses/BadRequest"
         '404':
           $ref: "#/components/responses/NotFound"
         '500':
@@ -175,6 +182,7 @@ paths:
           description: The forest id
           schema:
             type: string
+            format: uuid
       responses:
         '200':
           description: A forest was found
@@ -182,6 +190,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Forest"
+        '400':
+          $ref: "#/components/responses/BadRequest"
         '404':
           $ref: "#/components/responses/NotFound"
         '500':
@@ -198,6 +208,7 @@ paths:
           description: The forest id
           schema:
             type: string
+            format: uuid
       requestBody:
         required: true
         content:
@@ -229,9 +240,12 @@ paths:
           description: The forest id
           schema:
             type: string
+            format: uuid
       responses:
         '204':
           description: Forest deleted
+        '400':
+          $ref: "#/components/responses/BadRequest"
         '404':
           $ref: "#/components/responses/NotFound"
         '500':
@@ -250,6 +264,7 @@ paths:
           description: The forest id
           schema:
             type: string
+            format: uuid
       responses:
         '200':
           description: Forest species list
@@ -259,6 +274,8 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Species"
+        '400':
+          $ref: "#/components/responses/BadRequest"
         '404':
           $ref: "#/components/responses/NotFound"
         '500':
@@ -277,6 +294,7 @@ paths:
           description: The forest id
           schema:
             type: string
+            format: uuid
       responses:
         '200':
           description: Forest absorption
@@ -288,6 +306,8 @@ paths:
                   absorptionKgPerYear:
                     type: number
                     format: double
+        '400':
+          $ref: "#/components/responses/BadRequest"
         '404':
           $ref: "#/components/responses/NotFound"
         '500':
@@ -306,6 +326,7 @@ paths:
           description: The forest id
           schema:
             type: string
+            format: uuid
         - name: co2Tonnes
           in: query
           required: true
