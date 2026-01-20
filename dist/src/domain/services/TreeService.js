@@ -7,7 +7,7 @@ class TreeService {
         this.repo = repo;
     }
     get(uuid) {
-        const tree = this.repo.findAll().find((tree) => tree.id === uuid);
+        const tree = this.repo.findById(uuid);
         if (!tree) {
             throw new NotFoundError_1.NotFoundError('Tree not found');
         }
@@ -20,8 +20,24 @@ class TreeService {
         if (tree.birth === null) {
             throw new Error("Tree birth date cannot be null");
         }
-        // Some other validation rules could be defined here
         return this.repo.insert(tree);
+    }
+    update(uuid, tree) {
+        if (tree.birth === null) {
+            throw new Error("Tree birth date cannot be null");
+        }
+        const existingTree = this.repo.findById(uuid);
+        if (!existingTree) {
+            throw new NotFoundError_1.NotFoundError('Tree not found');
+        }
+        return this.repo.update(uuid, tree);
+    }
+    delete(uuid) {
+        const existingTree = this.repo.findById(uuid);
+        if (!existingTree) {
+            throw new NotFoundError_1.NotFoundError('Tree not found');
+        }
+        this.repo.delete(uuid);
     }
 }
 exports.TreeService = TreeService;

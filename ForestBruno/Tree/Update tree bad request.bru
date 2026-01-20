@@ -21,6 +21,9 @@ tests {
   });
 
   test('error message', function () {
-    expect(res.body).to.deep.equal({ message: 'Request body is required' });
+    expect(res.body).to.deep.equal({
+      name: 'BadRequestError',
+      message: 'Request body is required',
+    });
   });
 }

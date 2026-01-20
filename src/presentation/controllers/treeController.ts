@@ -1,5 +1,6 @@
 import { TreeServicePort } from "../../application/ports/inbound/TreeServicePort";
 import { Express, Response, Request } from "express";
+import { ensureBody, ensureValidUuid } from "../controllerValidation";
 
 export class TreeController {
   constructor(private treeService: TreeServicePort) {}
@@ -19,31 +20,28 @@ export class TreeController {
 
   getTreeById(req: Request, res: Response) {
     const uuid: string = req.params.uuid;
+    ensureValidUuid(uuid);
     const tree = this.treeService.get(uuid);
     res.status(200).send(tree);
   }
 
   createTree(req: Request, res: Response) {
-    if (!req.body || Object.keys(req.body).length === 0) {
-      res.status(400).send({ message: "Request body is required" });
-      return;
-    }
+    ensureBody(req);
     const tree = this.treeService.save(req.body);
     res.status(201).send(tree);
   }
 
   updateTree(req: Request, res: Response) {
-    if (!req.body || Object.keys(req.body).length === 0) {
-      res.status(400).send({ message: "Request body is required" });
-      return;
-    }
+    ensureBody(req);
     const uuid: string = req.params.uuid;
+    ensureValidUuid(uuid);
     const tree = this.treeService.update(uuid, req.body);
     res.status(200).send(tree);
   }
 
   deleteTree(req: Request, res: Response) {
     const uuid: string = req.params.uuid;
+    ensureValidUuid(uuid);
     this.treeService.delete(uuid);
     res.status(204).send();
   }

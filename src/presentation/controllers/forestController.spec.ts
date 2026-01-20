@@ -5,6 +5,7 @@ import Forest from "../../domain/models/Forest";
 import { ForestType } from "../../domain/models/ForestType";
 import { Exposure } from "../../domain/models/Exposure";
 import { Species } from "../../domain/models/Species";
+import { BadRequestError } from "../../domain/errors/BadRequestError";
 
 const createResponse = () => {
   const res = {
@@ -30,6 +31,7 @@ const buildForest = (): Forest => ({
 });
 
 describe('ForestController', () => {
+  const forestUuid = '11111111-1111-4111-8111-111111111111';
   it('should register routes', () => {
     // Arrange
     const forestService: ForestServicePort = {
@@ -109,13 +111,13 @@ describe('ForestController', () => {
     };
     const controller = new ForestController(forestService, co2Service);
     const res = createResponse();
-    const req = { params: { uuid: '1' } };
+    const req = { params: { uuid: forestUuid } };
 
     // Act
     controller.getForestById(req as any, res as any);
 
     // Assert
-    expect(forestService.get).toHaveBeenCalledWith('1');
+    expect(forestService.get).toHaveBeenCalledWith(forestUuid);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.send).toHaveBeenCalledWith(forest);
   });
@@ -166,11 +168,11 @@ describe('ForestController', () => {
     const req = { body: {} };
 
     // Act
-    controller.createForest(req as any, res as any);
+    expect(() => controller.createForest(req as any, res as any)).toThrow(BadRequestError);
 
     // Assert
     expect(forestService.save).not.toHaveBeenCalled();
-    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.status).not.toHaveBeenCalled();
   });
 
   it('should update a forest', () => {
@@ -190,13 +192,13 @@ describe('ForestController', () => {
     };
     const controller = new ForestController(forestService, co2Service);
     const res = createResponse();
-    const req = { params: { uuid: '1' }, body: forest };
+    const req = { params: { uuid: forestUuid }, body: forest };
 
     // Act
     controller.updateForest(req as any, res as any);
 
     // Assert
-    expect(forestService.update).toHaveBeenCalledWith('1', forest);
+    expect(forestService.update).toHaveBeenCalledWith(forestUuid, forest);
     expect(res.status).toHaveBeenCalledWith(200);
   });
 
@@ -216,14 +218,14 @@ describe('ForestController', () => {
     };
     const controller = new ForestController(forestService, co2Service);
     const res = createResponse();
-    const req = { params: { uuid: '1' }, body: {} };
+    const req = { params: { uuid: forestUuid }, body: {} };
 
     // Act
-    controller.updateForest(req as any, res as any);
+    expect(() => controller.updateForest(req as any, res as any)).toThrow(BadRequestError);
 
     // Assert
     expect(forestService.update).not.toHaveBeenCalled();
-    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.status).not.toHaveBeenCalled();
   });
 
   it('should delete a forest', () => {
@@ -242,13 +244,13 @@ describe('ForestController', () => {
     };
     const controller = new ForestController(forestService, co2Service);
     const res = createResponse();
-    const req = { params: { uuid: '1' } };
+    const req = { params: { uuid: forestUuid } };
 
     // Act
     controller.deleteForest(req as any, res as any);
 
     // Assert
-    expect(forestService.delete).toHaveBeenCalledWith('1');
+    expect(forestService.delete).toHaveBeenCalledWith(forestUuid);
     expect(res.status).toHaveBeenCalledWith(204);
   });
 
@@ -268,13 +270,13 @@ describe('ForestController', () => {
     };
     const controller = new ForestController(forestService, co2Service);
     const res = createResponse();
-    const req = { params: { uuid: '1' } };
+    const req = { params: { uuid: forestUuid } };
 
     // Act
     controller.listForestSpecies(req as any, res as any);
 
     // Assert
-    expect(forestService.listSpecies).toHaveBeenCalledWith('1');
+    expect(forestService.listSpecies).toHaveBeenCalledWith(forestUuid);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.send).toHaveBeenCalledWith([Species.OAK]);
   });
@@ -296,13 +298,13 @@ describe('ForestController', () => {
     };
     const controller = new ForestController(forestService, co2Service);
     const res = createResponse();
-    const req = { params: { uuid: '1' } };
+    const req = { params: { uuid: forestUuid } };
 
     // Act
     controller.getForestAbsorption(req as any, res as any);
 
     // Assert
-    expect(forestService.get).toHaveBeenCalledWith('1');
+    expect(forestService.get).toHaveBeenCalledWith(forestUuid);
     expect(co2Service.getAbsorption).toHaveBeenCalledWith(forest);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.send).toHaveBeenCalledWith({ absorptionKgPerYear: 120 });
@@ -325,13 +327,13 @@ describe('ForestController', () => {
     };
     const controller = new ForestController(forestService, co2Service);
     const res = createResponse();
-    const req = { params: { uuid: '1' }, query: { co2Tonnes: '2' } };
+    const req = { params: { uuid: forestUuid }, query: { co2Tonnes: '2' } };
 
     // Act
     controller.getRequiredSurface(req as any, res as any);
 
     // Assert
-    expect(forestService.get).toHaveBeenCalledWith('1');
+    expect(forestService.get).toHaveBeenCalledWith(forestUuid);
     expect(co2Service.getRequiredSurfaceForCO2).toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.send).toHaveBeenCalledWith({ requiredSurface: 12 });
@@ -353,13 +355,139 @@ describe('ForestController', () => {
     };
     const controller = new ForestController(forestService, co2Service);
     const res = createResponse();
-    const req = { params: { uuid: '1' }, query: {} };
+    const req = { params: { uuid: forestUuid }, query: {} };
 
     // Act
-    controller.getRequiredSurface(req as any, res as any);
+    expect(() => controller.getRequiredSurface(req as any, res as any)).toThrow(BadRequestError);
 
     // Assert
     expect(co2Service.getRequiredSurfaceForCO2).not.toHaveBeenCalled();
-    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.status).not.toHaveBeenCalled();
+  });
+
+  it('should reject get when uuid is invalid', () => {
+    const forestService: ForestServicePort = {
+      get: jest.fn(),
+      list: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn(),
+      listSpecies: jest.fn()
+    };
+    const co2Service: CO2AbsorptionServicePort = {
+      getAbsorption: jest.fn(),
+      getRequiredSurfaceForCO2: jest.fn()
+    };
+    const controller = new ForestController(forestService, co2Service);
+    const res = createResponse();
+    const req = { params: { uuid: 'invalid-uuid' } };
+
+    expect(() => controller.getForestById(req as any, res as any)).toThrow(BadRequestError);
+    expect(forestService.get).not.toHaveBeenCalled();
+  });
+
+  it('should reject update when uuid is invalid', () => {
+    const forestService: ForestServicePort = {
+      get: jest.fn(),
+      list: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn(),
+      listSpecies: jest.fn()
+    };
+    const co2Service: CO2AbsorptionServicePort = {
+      getAbsorption: jest.fn(),
+      getRequiredSurfaceForCO2: jest.fn()
+    };
+    const controller = new ForestController(forestService, co2Service);
+    const res = createResponse();
+    const req = { params: { uuid: 'invalid-uuid' }, body: { surface: 10 } };
+
+    expect(() => controller.updateForest(req as any, res as any)).toThrow(BadRequestError);
+    expect(forestService.update).not.toHaveBeenCalled();
+  });
+
+  it('should reject delete when uuid is invalid', () => {
+    const forestService: ForestServicePort = {
+      get: jest.fn(),
+      list: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn(),
+      listSpecies: jest.fn()
+    };
+    const co2Service: CO2AbsorptionServicePort = {
+      getAbsorption: jest.fn(),
+      getRequiredSurfaceForCO2: jest.fn()
+    };
+    const controller = new ForestController(forestService, co2Service);
+    const res = createResponse();
+    const req = { params: { uuid: 'invalid-uuid' } };
+
+    expect(() => controller.deleteForest(req as any, res as any)).toThrow(BadRequestError);
+    expect(forestService.delete).not.toHaveBeenCalled();
+  });
+
+  it('should reject species when uuid is invalid', () => {
+    const forestService: ForestServicePort = {
+      get: jest.fn(),
+      list: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn(),
+      listSpecies: jest.fn()
+    };
+    const co2Service: CO2AbsorptionServicePort = {
+      getAbsorption: jest.fn(),
+      getRequiredSurfaceForCO2: jest.fn()
+    };
+    const controller = new ForestController(forestService, co2Service);
+    const res = createResponse();
+    const req = { params: { uuid: 'invalid-uuid' } };
+
+    expect(() => controller.listForestSpecies(req as any, res as any)).toThrow(BadRequestError);
+    expect(forestService.listSpecies).not.toHaveBeenCalled();
+  });
+
+  it('should reject absorption when uuid is invalid', () => {
+    const forestService: ForestServicePort = {
+      get: jest.fn(),
+      list: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn(),
+      listSpecies: jest.fn()
+    };
+    const co2Service: CO2AbsorptionServicePort = {
+      getAbsorption: jest.fn(),
+      getRequiredSurfaceForCO2: jest.fn()
+    };
+    const controller = new ForestController(forestService, co2Service);
+    const res = createResponse();
+    const req = { params: { uuid: 'invalid-uuid' } };
+
+    expect(() => controller.getForestAbsorption(req as any, res as any)).toThrow(BadRequestError);
+    expect(forestService.get).not.toHaveBeenCalled();
+  });
+
+  it('should reject required surface when uuid is invalid', () => {
+    const forestService: ForestServicePort = {
+      get: jest.fn(),
+      list: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn(),
+      listSpecies: jest.fn()
+    };
+    const co2Service: CO2AbsorptionServicePort = {
+      getAbsorption: jest.fn(),
+      getRequiredSurfaceForCO2: jest.fn()
+    };
+    const controller = new ForestController(forestService, co2Service);
+    const res = createResponse();
+    const req = { params: { uuid: 'invalid-uuid' }, query: { co2Tonnes: '2' } };
+
+    expect(() => controller.getRequiredSurface(req as any, res as any)).toThrow(BadRequestError);
+    expect(co2Service.getRequiredSurfaceForCO2).not.toHaveBeenCalled();
   });
 });

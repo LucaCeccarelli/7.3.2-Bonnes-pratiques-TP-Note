@@ -2,6 +2,7 @@ import { TreeController } from "./treeController";
 import { TreeServicePort } from "../../application/ports/inbound/TreeServicePort";
 import { Species } from "../../domain/models/Species";
 import { Exposure } from "../../domain/models/Exposure";
+import { BadRequestError } from "../../domain/errors/BadRequestError";
 
 const createResponse = () => {
   const res = {
@@ -12,6 +13,7 @@ const createResponse = () => {
 };
 
 describe('TreeController', () => {
+  const treeUuid = '11111111-1111-4111-8111-111111111111';
   it('should register routes', () => {
     // Arrange
     const treeService: TreeServicePort = {
@@ -81,13 +83,13 @@ describe('TreeController', () => {
     };
     const controller = new TreeController(treeService);
     const res = createResponse();
-    const req = { params: { uuid: '1' } };
+    const req = { params: { uuid: treeUuid } };
 
     // Act
     controller.getTreeById(req as any, res as any);
 
     // Assert
-    expect(treeService.get).toHaveBeenCalledWith('1');
+    expect(treeService.get).toHaveBeenCalledWith(treeUuid);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.send).toHaveBeenCalledWith(tree);
   });
@@ -133,11 +135,11 @@ describe('TreeController', () => {
     const req = { body: {} };
 
     // Act
-    controller.createTree(req as any, res as any);
+    expect(() => controller.createTree(req as any, res as any)).toThrow(BadRequestError);
 
     // Assert
     expect(treeService.save).not.toHaveBeenCalled();
-    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.status).not.toHaveBeenCalled();
   });
 
   it('should update a tree', () => {
@@ -157,13 +159,13 @@ describe('TreeController', () => {
     };
     const controller = new TreeController(treeService);
     const res = createResponse();
-    const req = { params: { uuid: '1' }, body: tree };
+    const req = { params: { uuid: treeUuid }, body: tree };
 
     // Act
     controller.updateTree(req as any, res as any);
 
     // Assert
-    expect(treeService.update).toHaveBeenCalledWith('1', tree);
+    expect(treeService.update).toHaveBeenCalledWith(treeUuid, tree);
     expect(res.status).toHaveBeenCalledWith(200);
   });
 
@@ -178,14 +180,14 @@ describe('TreeController', () => {
     };
     const controller = new TreeController(treeService);
     const res = createResponse();
-    const req = { params: { uuid: '1' }, body: {} };
+    const req = { params: { uuid: treeUuid }, body: {} };
 
     // Act
-    controller.updateTree(req as any, res as any);
+    expect(() => controller.updateTree(req as any, res as any)).toThrow(BadRequestError);
 
     // Assert
     expect(treeService.update).not.toHaveBeenCalled();
-    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.status).not.toHaveBeenCalled();
   });
 
   it('should delete a tree', () => {
@@ -199,13 +201,61 @@ describe('TreeController', () => {
     };
     const controller = new TreeController(treeService);
     const res = createResponse();
-    const req = { params: { uuid: '1' } };
+    const req = { params: { uuid: treeUuid } };
 
     // Act
     controller.deleteTree(req as any, res as any);
 
     // Assert
-    expect(treeService.delete).toHaveBeenCalledWith('1');
+    expect(treeService.delete).toHaveBeenCalledWith(treeUuid);
     expect(res.status).toHaveBeenCalledWith(204);
+  });
+
+  it('should reject get when uuid is invalid', () => {
+    const treeService: TreeServicePort = {
+      get: jest.fn(),
+      list: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn()
+    };
+    const controller = new TreeController(treeService);
+    const res = createResponse();
+    const req = { params: { uuid: 'invalid-uuid' } };
+
+    expect(() => controller.getTreeById(req as any, res as any)).toThrow(BadRequestError);
+    expect(treeService.get).not.toHaveBeenCalled();
+  });
+
+  it('should reject update when uuid is invalid', () => {
+    const treeService: TreeServicePort = {
+      get: jest.fn(),
+      list: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn()
+    };
+    const controller = new TreeController(treeService);
+    const res = createResponse();
+    const req = { params: { uuid: 'invalid-uuid' }, body: { birth: new Date() } };
+
+    expect(() => controller.updateTree(req as any, res as any)).toThrow(BadRequestError);
+    expect(treeService.update).not.toHaveBeenCalled();
+  });
+
+  it('should reject delete when uuid is invalid', () => {
+    const treeService: TreeServicePort = {
+      get: jest.fn(),
+      list: jest.fn(),
+      save: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn()
+    };
+    const controller = new TreeController(treeService);
+    const res = createResponse();
+    const req = { params: { uuid: 'invalid-uuid' } };
+
+    expect(() => controller.deleteTree(req as any, res as any)).toThrow(BadRequestError);
+    expect(treeService.delete).not.toHaveBeenCalled();
   });
 });

@@ -16,6 +16,9 @@ tests {
   });
 
   test('error message', function () {
-    expect(res.body).to.deep.equal({ message: 'co2Tonnes query param is required' });
+    expect(res.body).to.deep.equal({
+      name: 'BadRequestError',
+      message: 'co2Tonnes query param is required',
+    });
   });
 }

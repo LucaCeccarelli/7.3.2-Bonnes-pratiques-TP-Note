@@ -8,6 +8,7 @@
 - Ajout de tests unitaires pour les services domaine, controllers et adapters, ainsi que des tests d'integration (dossier `tests`) afin d'augmenter le coverage.
 - Ajout d'une collection Bruno de tests E2E pour l'API (dossier `ForestBruno`) couvrant les cas nominal, 400 et 404 sur les arbres et les forets.
 - Ajout d'un workflow CI pour lancer les tests unitaires et la collection Bruno en pipeline GitHub Actions.
+- Ajout d'une validation des UUID et des corps de requete dans la couche presentation avec gestion centralisee des erreurs 400.
 
 ## Comment je l'ai fait
 - Respect de l'architecture hexagonale en ajoutant des ports inbound/outbound, des services domaine et des adapters.
@@ -15,6 +16,7 @@
 - Extension des repositories en memoire pour supporter le CRUD complet.
 - Ecriture de tests E2E Bruno avec une sequence de creation, consultation, mise a jour et suppression pour garantir un etat final identique a l'etat initial.
 - Ajout de scenarii d'erreur (body manquant, ressource inexistante, query param manquant) pour valider les codes HTTP 400/404 et les messages renvoyes.
+- Centralisation des erreurs 400 via un `BadRequestError` et une validation partagee des UUID/corps de requete.
 
 ### Calcul de l'absorption de CO2
 - Hypothese d'absorption basee sur EcoTree (https://ecotree.green/combien-de-co2-absorbe-un-arbre?_forceLocale=fr) avec une moyenne de 25 kg CO2/an/arbre et une fourchette 10-40 kg.
