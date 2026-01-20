@@ -1,0 +1,17 @@
+meta {
+  name: Delete tree
+  type: http
+  seq: 26
+}
+
+delete {
+  url: http://localhost:3000/tree/{{treeId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(204);
+  });
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Get forest absorption
+  type: http
+  seq: 13
+}
+
+get {
+  url: http://localhost:3000/forest/{{forestId}}/absorption
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test('body shape', function () {
+    expect(res.body).to.be.an('object');
+    expect(res.body).to.have.property('absorptionKgPerYear');
+  });
+
+  test('body values', function () {
+    expect(res.body.absorptionKgPerYear).to.be.a('number');
+  });
+}

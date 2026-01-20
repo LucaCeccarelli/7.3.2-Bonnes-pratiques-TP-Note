@@ -1,0 +1,29 @@
+meta {
+  name: Get all trees
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:3000/tree
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test('body shape', function () {
+    expect(res.body).to.be.an('array');
+  });
+
+  test('includes created tree', function () {
+    const treeId = bru.getVar('treeId');
+    const tree = res.body.find((item) => item.id === treeId);
+    expect(tree).to.be.an('object');
+    expect(tree.species).to.equal('OAK');
+    expect(tree.exposure).to.equal('SUNNY');
+  });
+}

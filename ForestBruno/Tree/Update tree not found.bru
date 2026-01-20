@@ -1,0 +1,34 @@
+meta {
+  name: Update tree not found
+  type: http
+  seq: 8
+}
+
+put {
+  url: http://localhost:3000/tree/00000000-0000-0000-0000-000000000000
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "birth": "2010-05-20",
+    "species": "OAK",
+    "exposure": "SUNNY",
+    "carbonStorageCapacity": 18.75
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(404);
+  });
+
+  test('error message', function () {
+    expect(res.body).to.deep.equal({
+      name: 'NotFoundError',
+      message: 'Tree not found',
+    });
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Get all forests
+  type: http
+  seq: 11
+}
+
+get {
+  url: http://localhost:3000/forest
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test('body shape', function () {
+    expect(res.body).to.be.an('array');
+  });
+
+  test('includes created forest', function () {
+    const forestId = bru.getVar('forestId');
+    const forest = res.body.find((item) => item.id === forestId);
+    expect(forest).to.be.an('object');
+    expect(forest.type).to.be.a('string');
+  });
+}

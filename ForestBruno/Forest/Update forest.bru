@@ -1,0 +1,49 @@
+meta {
+  name: Update forest
+  type: http
+  seq: 17
+}
+
+put {
+  url: http://localhost:3000/forest/{{forestId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": "{{forestId}}",
+    "type": "BOREAL",
+    "trees": [
+      {
+        "id": "{{treeId}}",
+        "birth": "2010-05-20",
+        "species": "OAK",
+        "exposure": "SUNNY",
+        "carbonStorageCapacity": 18.75
+      }
+    ],
+    "surface": 160.25
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test('body shape', function () {
+    expect(res.body).to.be.an('object');
+    expect(res.body).to.have.property('id');
+    expect(res.body).to.have.property('type');
+    expect(res.body).to.have.property('surface');
+    expect(res.body).to.have.property('trees');
+    expect(res.body.trees).to.be.an('array');
+  });
+
+  test('body values', function () {
+    expect(res.body.id).to.equal(bru.getVar('forestId'));
+    expect(res.body.type).to.equal('BOREAL');
+    expect(res.body.surface).to.equal(160.25);
+  });
+}

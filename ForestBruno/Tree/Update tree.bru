@@ -1,0 +1,44 @@
+meta {
+  name: Update tree
+  type: http
+  seq: 3
+}
+
+put {
+  url: http://localhost:3000/tree/{{treeId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id": "{{treeId}}",
+    "birth": "2010-05-20",
+    "species": "OAK",
+    "exposure": "SUNNY",
+    "carbonStorageCapacity": 18.75
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test('body shape', function () {
+    expect(res.body).to.be.an('object');
+    expect(res.body).to.have.property('id');
+    expect(res.body).to.have.property('birth');
+    expect(res.body).to.have.property('species');
+    expect(res.body).to.have.property('exposure');
+    expect(res.body).to.have.property('carbonStorageCapacity');
+  });
+
+  test('body values', function () {
+    expect(res.body.id).to.equal(bru.getVar('treeId'));
+    expect(res.body.birth).to.equal('2010-05-20');
+    expect(res.body.species).to.equal('OAK');
+    expect(res.body.exposure).to.equal('SUNNY');
+    expect(res.body.carbonStorageCapacity).to.equal(18.75);
+  });
+}

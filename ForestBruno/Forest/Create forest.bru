@@ -1,0 +1,59 @@
+meta {
+  name: Create forest
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://localhost:3000/forest
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "type": "TEMPERATE",
+    "trees": [
+      {
+        "id": "{{treeId}}",
+        "birth": "2010-05-20",
+        "species": "OAK",
+        "exposure": "SUNNY",
+        "carbonStorageCapacity": 18.75
+      }
+    ],
+    "surface": 120.5
+  }
+}
+
+script:post-response {
+  if (res && res.body && res.body.id) {
+    bru.setVar('forestId', res.body.id);
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(201);
+  });
+
+  test('body shape', function () {
+    expect(res.body).to.be.an('object');
+    expect(res.body).to.have.property('id');
+    expect(res.body).to.have.property('type');
+    expect(res.body).to.have.property('surface');
+    expect(res.body).to.have.property('trees');
+    expect(res.body.trees).to.be.an('array');
+  });
+
+  test('body values', function () {
+    expect(res.body.type).to.equal('TEMPERATE');
+    expect(res.body.surface).to.equal(120.5);
+    const tree = res.body.trees[0];
+    expect(tree).to.be.an('object');
+    expect(tree.birth).to.equal('2010-05-20');
+    expect(tree.species).to.equal('OAK');
+    expect(tree.exposure).to.equal('SUNNY');
+    expect(tree.carbonStorageCapacity).to.equal(18.75);
+  });
+}

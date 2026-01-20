@@ -1,0 +1,21 @@
+meta {
+  name: Get forest required surface bad request
+  type: http
+  seq: 15
+}
+
+get {
+  url: http://localhost:3000/forest/{{forestId}}/required-surface
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(400);
+  });
+
+  test('error message', function () {
+    expect(res.body).to.deep.equal({ message: 'co2Tonnes query param is required' });
+  });
+}

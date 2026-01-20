@@ -1,0 +1,26 @@
+meta {
+  name: Get forest required surface
+  type: http
+  seq: 14
+}
+
+get {
+  url: http://localhost:3000/forest/{{forestId}}/required-surface?co2Tonnes=123.4
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test('body shape', function () {
+    expect(res.body).to.be.an('object');
+    expect(res.body).to.have.property('requiredSurface');
+  });
+
+  test('body values', function () {
+    expect(res.body.requiredSurface).to.be.a('number');
+  });
+}

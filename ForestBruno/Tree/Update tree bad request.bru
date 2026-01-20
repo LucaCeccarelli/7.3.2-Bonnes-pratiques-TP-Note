@@ -1,0 +1,26 @@
+meta {
+  name: Update tree bad request
+  type: http
+  seq: 6
+}
+
+put {
+  url: http://localhost:3000/tree/{{treeId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(400);
+  });
+
+  test('error message', function () {
+    expect(res.body).to.deep.equal({ message: 'Request body is required' });
+  });
+}

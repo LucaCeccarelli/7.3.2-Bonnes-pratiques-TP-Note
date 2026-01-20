@@ -1,0 +1,24 @@
+meta {
+  name: Get forest species not found
+  type: http
+  seq: 21
+}
+
+get {
+  url: http://localhost:3000/forest/11111111-1111-1111-1111-111111111111/species
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(404);
+  });
+
+  test('error message', function () {
+    expect(res.body).to.deep.equal({
+      name: 'NotFoundError',
+      message: 'Forest not found',
+    });
+  });
+}

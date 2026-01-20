@@ -1,0 +1,30 @@
+meta {
+  name: Get forest
+  type: http
+  seq: 10
+}
+
+get {
+  url: http://localhost:3000/forest/{{forestId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test('body shape', function () {
+    expect(res.body).to.be.an('object');
+    expect(res.body).to.have.property('id');
+    expect(res.body).to.have.property('type');
+    expect(res.body).to.have.property('surface');
+    expect(res.body).to.have.property('trees');
+    expect(res.body.trees).to.be.an('array');
+  });
+
+  test('body values', function () {
+    expect(res.body.id).to.equal(bru.getVar('forestId'));
+  });
+}

@@ -1,0 +1,17 @@
+meta {
+  name: Delete forest
+  type: http
+  seq: 24
+}
+
+delete {
+  url: http://localhost:3000/forest/{{forestId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(204);
+  });
+}
