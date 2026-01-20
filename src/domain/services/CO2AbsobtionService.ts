@@ -1,11 +1,11 @@
 import { CO2AbsorptionServicePort } from "../../application/ports/inbound/CO2AbsorptionServicePort";
 import Forest from "../models/Forest";
 
-const DEFAULT_TREE_ABSORPTION_KG_PER_YEAR = 25;
-const MIN_TREE_ABSORPTION_KG_PER_YEAR = 10;
-const MAX_TREE_ABSORPTION_KG_PER_YEAR = 40;
-const MAX_DIVERSITY_BONUS = 0.3;
-const DIVERSITY_STEP = 0.05;
+export const DEFAULT_TREE_ABSORPTION_KG_PER_YEAR = 25;
+export const MIN_TREE_ABSORPTION_KG_PER_YEAR = 10;
+export const MAX_TREE_ABSORPTION_KG_PER_YEAR = 40;
+export const MAX_DIVERSITY_BONUS = 0.3;
+export const DIVERSITY_STEP = 0.05;
 
 export class CO2AbsorptionService implements CO2AbsorptionServicePort {
   getAbsorption(forest: Forest): number {

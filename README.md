@@ -4,7 +4,8 @@
 - Ajout des endpoints REST pour le CRUD des arbres et des forets.
 - Ajout des endpoints pour lister les especes d'une foret, calculer l'absorption de CO2, et estimer la surface necessaire.
 - Implementation de la logique d'absorption basee sur 25 kg CO2/an/arbre (fourchette 10-40) avec un bonus de diversite, d'apres EcoTree.
-- Mise a jour de la specification OpenAPI.
+- Mise a jour de la specification OpenAPI avec les codes HTTP usuels.
+- Ajout de tests unitaires pour les services domaine afin d'augmenter le coverage.
 
 ## Comment je l'ai fait
 - Respect de l'architecture hexagonale en ajoutant des ports inbound/outbound, des services domaine et des adapters.
