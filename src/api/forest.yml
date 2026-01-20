@@ -22,6 +22,24 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Tree"
+    post:
+      summary: Create a tree
+      operationId: createTree
+      tags:
+        - tree
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Tree"
+      responses:
+        '201':
+          description: Tree created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tree"
 
   /tree/{id}:
     get:
@@ -43,6 +61,221 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Tree"
+    put:
+      summary: Update a tree
+      operationId: updateTree
+      tags:
+        - tree
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The tree id
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Tree"
+      responses:
+        '200':
+          description: Tree updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tree"
+    delete:
+      summary: Delete a tree
+      operationId: deleteTree
+      tags:
+        - tree
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The tree id
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Tree deleted
+
+  /forest:
+    get:
+      summary: List all forests
+      operationId: listForests
+      tags:
+        - forest
+      responses:
+        '200':
+          description: A forest list was found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Forest"
+    post:
+      summary: Create a forest
+      operationId: createForest
+      tags:
+        - forest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Forest"
+      responses:
+        '201':
+          description: Forest created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Forest"
+
+  /forest/{id}:
+    get:
+      summary: Info for a forest
+      operationId: getForest
+      tags:
+        - forest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The forest id
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A forest was found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Forest"
+    put:
+      summary: Update a forest
+      operationId: updateForest
+      tags:
+        - forest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The forest id
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Forest"
+      responses:
+        '200':
+          description: Forest updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Forest"
+    delete:
+      summary: Delete a forest
+      operationId: deleteForest
+      tags:
+        - forest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The forest id
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Forest deleted
+
+  /forest/{id}/species:
+    get:
+      summary: List species in a forest
+      operationId: listForestSpecies
+      tags:
+        - forest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The forest id
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Forest species list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Species"
+
+  /forest/{id}/absorption:
+    get:
+      summary: Get forest CO2 absorption
+      operationId: getForestAbsorption
+      tags:
+        - forest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The forest id
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Forest absorption
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  absorptionKgPerYear:
+                    type: number
+                    format: double
+
+  /forest/{id}/required-surface:
+    get:
+      summary: Compute required forest surface for CO2
+      operationId: getForestRequiredSurface
+      tags:
+        - forest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The forest id
+          schema:
+            type: string
+        - name: co2Tonnes
+          in: query
+          required: true
+          description: CO2 amount in tonnes per year
+          schema:
+            type: number
+            format: double
+      responses:
+        '200':
+          description: Required surface
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requiredSurface:
+                    type: number
+                    format: double
 
 components:
   schemas:
@@ -58,9 +291,13 @@ components:
         - SUNNY
         - MID_SHADOW
         - SHADOW
+    ForestType:
+      enum:
+        - BOREAL
+        - TEMPERATE
+        - TROPICAL
     Tree:
       required:
-        - id
         - birth
         - species
         - exposure
@@ -77,5 +314,23 @@ components:
         species:
           $ref: '#/components/schemas/Species'
         carbonStorageCapacity:
+          type: number
+          format: double
+    Forest:
+      required:
+        - type
+        - trees
+        - surface
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/ForestType'
+        trees:
+          type: array
+          items:
+            $ref: "#/components/schemas/Tree"
+        surface:
           type: number
           format: double

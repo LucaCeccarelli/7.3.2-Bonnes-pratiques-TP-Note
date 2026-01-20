@@ -5,9 +5,14 @@ import * as YAML from 'yaml';
 import swaggerUi from 'swagger-ui-express';
 
 import { TreeRepositoryAdapter } from "../infrastructure/adapters/treeRepositoryAdapter";
+import { ForestRepositoryAdapter } from "../infrastructure/adapters/forestRepositoryAdapter";
 import { TreeService } from "../domain/services/TreeService";
+import { ForestService } from "../domain/services/ForestService";
+import { CO2AbsorptionService } from "../domain/services/CO2AbsobtionService";
 import { TreeController } from "../presentation/controllers/treeController";
+import { ForestController } from "../presentation/controllers/forestController";
 import { errorHandler } from "./errorHandling";
+
 
 const app = express();
 app.use(express.json());
@@ -23,7 +28,14 @@ const treeService = new TreeService(treeRepo);
 const treeController = new TreeController(treeService);
 treeController.registerRoutes(app);
 
+const forestRepo = new ForestRepositoryAdapter();
+const forestService = new ForestService(forestRepo);
+const co2Service = new CO2AbsorptionService();
+const forestController = new ForestController(forestService, co2Service);
+forestController.registerRoutes(app);
+
 app.use(errorHandler);
+
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => {

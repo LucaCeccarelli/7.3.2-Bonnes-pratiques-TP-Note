@@ -7,6 +7,9 @@ export class TreeController {
   registerRoutes(app: Express) {
     app.get('/tree', this.listAllTrees.bind(this));
     app.get('/tree/:uuid', this.getTreeById.bind(this));
+    app.post('/tree', this.createTree.bind(this));
+    app.put('/tree/:uuid', this.updateTree.bind(this));
+    app.delete('/tree/:uuid', this.deleteTree.bind(this));
   }
 
   listAllTrees(req: Request, res: Response) {
@@ -17,10 +20,23 @@ export class TreeController {
   getTreeById(req: Request, res: Response) {
     const uuid: string = req.params.uuid;
     const tree = this.treeService.get(uuid);
-    if (tree) {
-      res.status(200).send(tree);
-    } else {
-      res.status(404).send({ message: "Tree not found" });
-    }
+    res.status(200).send(tree);
+  }
+
+  createTree(req: Request, res: Response) {
+    const tree = this.treeService.save(req.body);
+    res.status(201).send(tree);
+  }
+
+  updateTree(req: Request, res: Response) {
+    const uuid: string = req.params.uuid;
+    const tree = this.treeService.update(uuid, req.body);
+    res.status(200).send(tree);
+  }
+
+  deleteTree(req: Request, res: Response) {
+    const uuid: string = req.params.uuid;
+    this.treeService.delete(uuid);
+    res.status(204).send();
   }
 }
