@@ -9,6 +9,7 @@
 - Ajout d'une collection Bruno de tests E2E pour l'API (dossier `ForestBruno`) couvrant les cas nominal, 400 et 404 sur les arbres et les forets.
 - Ajout d'un workflow CI pour lancer les tests unitaires et la collection Bruno en pipeline GitHub Actions.
 - Ajout d'une validation des UUID et des corps de requete dans la couche presentation avec gestion centralisee des erreurs 400.
+- Ajout de Dockerfiles pour construire une image de dev et une image de prod.
 
 ## Comment je l'ai fait
 - Respect de l'architecture hexagonale en ajoutant des ports inbound/outbound, des services domaine et des adapters.
@@ -40,4 +41,16 @@ L'API est disponible sur `http://localhost:3000` et la documentation Swagger sur
 ```bash
 npm run build
 npm start
+```
+
+### Docker
+#### Construire l'image de dev
+```bash
+docker build -f Dockerfile.dev -t forest-app-dev .
+docker run --rm -p 3000:3000 forest-app-dev
+```
+#### Construire l'image de prod
+```bash
+docker build -f Dockerfile.prod -t forest-app-prod .
+docker run --rm -p 3000:3000 forest-app-prod
 ```
