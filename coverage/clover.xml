@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1768906338497" clover="3.2.0">
-  <project timestamp="1768906338497" name="All files">
-    <metrics statements="157" coveredstatements="157" conditionals="42" coveredconditionals="40" methods="40" coveredmethods="40" elements="239" coveredelements="237" complexity="0" loc="157" ncloc="157" packages="4" files="9" classes="9"/>
+<coverage generated="1768906611667" clover="3.2.0">
+  <project timestamp="1768906611667" name="All files">
+    <metrics statements="157" coveredstatements="157" conditionals="42" coveredconditionals="41" methods="40" coveredmethods="40" elements="239" coveredelements="238" complexity="0" loc="157" ncloc="157" packages="4" files="9" classes="9"/>
     <package name="domain.errors">
       <metrics statements="6" coveredstatements="6" conditionals="1" coveredconditionals="0" methods="2" coveredmethods="2"/>
       <file name="NotFoundError.ts" path="/home/luca/Downloads/forest-app/src/domain/errors/NotFoundError.ts">
@@ -41,22 +41,22 @@
       </file>
     </package>
     <package name="domain.services">
-      <metrics statements="65" coveredstatements="65" conditionals="16" coveredconditionals="15" methods="18" coveredmethods="18"/>
+      <metrics statements="65" coveredstatements="65" conditionals="16" coveredconditionals="16" methods="18" coveredmethods="18"/>
       <file name="CO2AbsobtionService.ts" path="/home/luca/Downloads/forest-app/src/domain/services/CO2AbsobtionService.ts">
-        <metrics statements="19" coveredstatements="19" conditionals="6" coveredconditionals="5" methods="4" coveredmethods="4"/>
+        <metrics statements="19" coveredstatements="19" conditionals="6" coveredconditionals="6" methods="4" coveredmethods="4"/>
         <line num="4" count="1" type="stmt"/>
         <line num="5" count="1" type="stmt"/>
         <line num="6" count="1" type="stmt"/>
         <line num="7" count="1" type="stmt"/>
         <line num="8" count="1" type="stmt"/>
         <line num="10" count="1" type="stmt"/>
-        <line num="12" count="5" type="stmt"/>
-        <line num="13" count="3" type="stmt"/>
-        <line num="14" count="3" type="stmt"/>
-        <line num="15" count="5" type="cond" truecount="3" falsecount="1"/>
-        <line num="16" count="5" type="stmt"/>
-        <line num="20" count="5" type="stmt"/>
-        <line num="22" count="3" type="stmt"/>
+        <line num="12" count="6" type="stmt"/>
+        <line num="13" count="4" type="stmt"/>
+        <line num="14" count="4" type="stmt"/>
+        <line num="15" count="6" type="cond" truecount="4" falsecount="0"/>
+        <line num="16" count="6" type="stmt"/>
+        <line num="20" count="6" type="stmt"/>
+        <line num="22" count="4" type="stmt"/>
         <line num="26" count="3" type="cond" truecount="1" falsecount="0"/>
         <line num="27" count="1" type="stmt"/>
         <line num="29" count="2" type="cond" truecount="1" falsecount="0"/>

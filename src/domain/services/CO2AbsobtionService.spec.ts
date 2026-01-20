@@ -63,6 +63,23 @@ describe('CO2AbsorptionService', () => {
     );
   });
 
+  it('should use default absorption when capacity is missing', () => {
+    // Arrange
+    const service = new CO2AbsorptionService();
+    const forest: Forest = {
+      type: ForestType.BOREAL,
+      surface: 4,
+      trees: [buildTree({ carbonStorageCapacity: undefined })]
+    };
+
+    // Act
+    const result = service.getAbsorption(forest);
+
+    // Assert
+    const diversityBonus = Math.min(DIVERSITY_STEP, MAX_DIVERSITY_BONUS);
+    expect(result).toBe(DEFAULT_TREE_ABSORPTION_KG_PER_YEAR * (1 + diversityBonus));
+  });
+
   it('should compute required surface based on absorption per hectare', () => {
     // Arrange
     const service = new CO2AbsorptionService();
